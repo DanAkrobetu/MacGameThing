@@ -7,15 +7,23 @@
 
 import SwiftUI
 
+struct sysInfo: View {
+    var body: some View {
+        Image(systemName: "macbook.gen2")
+            .imageScale(.large)
+            .foregroundStyle(.tint)
+            
+        Text("M3 MacBook Air")
+            .font(.title)
+    }
+}
+
+
+
 struct ContentView: View {
     var body: some View {
         VStack(alignment: .leading) {
-            Image(systemName: "macbook.gen2")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-                
-            Text("M3 MacBook Air")
-                .font(.title)
+            sysInfo()
             
             Text("Temp: 80°C")
                 .font(.caption)
@@ -24,28 +32,13 @@ struct ContentView: View {
             Text("GPU Load: 70%")
                 .font(.caption)
             
-            
-            Text("Playing CyberPunk 2077")
-                .font(.title)
-            Text("Game not detected? Force game mode")
-                .font(.caption)
-            
             HStack {
-                VStack(alignment: .leading) {
-                    Text("Build 0.0.0 Beta branch")
-                    Text("Made by MatrixMode42")
-                        .font(.caption)
-                        .foregroundStyle(.gray)
-                }
-                .padding()
-                
-                VStack(alignment: .trailing) {
-                    Image(systemName: "gearshape.fill")
-                }
-                .padding()
-                
-                circleBar(percentage: 0.1)
+                circleBar(percentage: 0.2, label: "CPU")
+                circleBar(percentage: 0.9, label: "GPU")
+                circleBar(percentage: 0.75, label: "RAM")
             }
+            
+           
         
             
         }
